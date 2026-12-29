@@ -5,6 +5,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Unreleased
 
+### Fixed
+- Compilation error about missing std::timespec on very old operating systems.
+
 ## [1.14] - 2026-11-20
 
 ### Changed
