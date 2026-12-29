@@ -16,7 +16,6 @@
 #include <atomic>
 #include <memory>
 #include <chrono>
-#include <ctime>
 
 #include <time.h>
 
@@ -419,7 +418,7 @@ namespace isptr
     #if !defined(_WIN32) && !defined(__CYGWIN__)
 
         inline constexpr bool has_nanosleep = !std::is_same_v<
-                    decltype(nanosleep((const std::timespec *)nullptr, (std::timespec *)nullptr)),
+                    decltype(nanosleep((const ::timespec *)nullptr, (::timespec *)nullptr)),
                     isptr_fake_nanosleep::detected>;
     #else
 

@@ -25,7 +25,6 @@ module;
 #include <cassert>
 #include <chrono>
 #include <compare>
-#include <ctime>
 #if defined(_MSC_VER) && !defined(__clang__) && (defined(_M_X64) || defined(_M_IX86))
     #include <emmintrin.h>
 #endif
@@ -559,7 +558,7 @@ namespace isptr
     #if !defined(_WIN32) && !defined(__CYGWIN__)
 
         inline constexpr bool has_nanosleep = !std::is_same_v<
-                    decltype(nanosleep((const std::timespec *)nullptr, (std::timespec *)nullptr)),
+                    decltype(nanosleep((const ::timespec *)nullptr, (::timespec *)nullptr)),
                     isptr_fake_nanosleep::detected>;
     #else
 
